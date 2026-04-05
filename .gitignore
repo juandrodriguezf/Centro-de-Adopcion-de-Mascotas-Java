@@ -1,0 +1,35 @@
+# Compiled class files
+*.class
+
+# Log files
+*.log
+excepciones.txt
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Binary data files
+*.bin
+adopcion.bin
+
+# Virtual solutions / IDEs
+.project
+.classpath
+.settings/
+.vscode/
+bin/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
