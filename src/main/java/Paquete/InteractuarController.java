@@ -25,6 +25,8 @@ public class InteractuarController {
 
     public void setCentroAdopcion(CentroAdopcion centro) {
         this.centroDeAdopcion = centro;
+        cbOrigen.getItems().addAll("Mascotas Internas", "Mascotas en Guardería");
+        cbOrigen.getSelectionModel().selectFirst();
         cargarMascotas();
 
         cbOrigen.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {

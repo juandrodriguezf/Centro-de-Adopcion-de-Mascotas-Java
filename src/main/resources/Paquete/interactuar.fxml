@@ -2,15 +2,12 @@
 
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.geometry.Insets?>
-<?import javafx.collections.FXCollections?>
-<?import java.lang.String?>
 
 <VBox alignment="TOP_CENTER" spacing="15.0" prefWidth="450.0" prefHeight="500.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Paquete.InteractuarController">
     <padding>
@@ -22,16 +19,7 @@
     <!-- Selección de origen -->
     <Label text="Buscar Mascota por:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
 
-    <ComboBox fx:id="cbOrigen" prefWidth="300">
-        <items>
-            <fx:define fx:id="origenes">
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Mascotas Internas" />
-                    <String fx:value="Mascotas en Guardería" />
-                </FXCollections>
-            </fx:define>
-        </items>
-    </ComboBox>
+    <ComboBox fx:id="cbOrigen" prefWidth="300" />
 
     <Label fx:id="lblMascotaInfo" text="Información: Seleccione una mascota" style="-fx-font-style: italic;" wrapText="true" />
 
