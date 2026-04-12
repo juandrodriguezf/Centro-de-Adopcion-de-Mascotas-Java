@@ -14,9 +14,10 @@ excepciones.txt
 *.tar.gz
 *.rar
 
-# Binary data files
+# Binary data files (persistencia local)
 *.bin
 adopcion.bin
+clientes.bin
 
 # Virtual solutions / IDEs
 .project
@@ -33,6 +34,7 @@ bin/
 .Trashes
 ehthumbs.db
 Thumbs.db
+Desktop.ini
 
 # Maven
 target/
@@ -42,5 +44,20 @@ target/
 *.iml
 out/
 
-# Sesion
+# Editor / temp files
+*~
+*.swp
+*.swo
+*.bak
+
+# Session (local context only)
 SESSION_RESUME.md
+
+# Sensitive / user data (if any gets added accidentally)
+*.key
+*.pem
+*.p12
+*.jks
+*.properties.local
+.env
+
