@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Alert?>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox alignment="TOP_CENTER" spacing="15.0" prefWidth="500.0" prefHeight="450.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Paquete.GuarderiaController">
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <Label text="Gestión de Guardería" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+    <!-- Sección: Dejar Mascota -->
+    <Label text="Dejar Mascota en Guardería" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Cédula del Dueño:" />
+        <TextField fx:id="txtCedulaDejar" prefWidth="150" />
+        <Button text="Buscar Dueño" onAction="#onBuscarDuenoClick" />
+    </HBox>
+
+    <Label fx:id="lblDuenoDejar" text="Dueño: No seleccionado" style="-fx-font-style: italic;" />
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Mascota:" />
+        <ComboBox fx:id="cbMascotasDueno" prefWidth="200" disable="true" />
+    </HBox>
+
+    <Button fx:id="btnDejar" text="Dejar en Guardería" onAction="#onDejarClick" disable="true" style="-fx-background-color: #ccffcc;" />
+
+    <!-- Separador visual -->
+    <Label text="────────────────────────────────────" style="-fx-font-size: 12; -fx-text-fill: gray;" />
+
+    <!-- Sección: Recoger Mascota -->
+    <Label text="Mascotas en Guardería" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+
+    <ListView fx:id="lvGuarderia" prefHeight="120" prefWidth="400" />
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Cédula del Dueño:" />
+        <TextField fx:id="txtCedulaRecoger" prefWidth="150" />
+    </HBox>
+
+    <Button fx:id="btnRecoger" text="Recoger Mascota" onAction="#onRecogerClick" disable="true" style="-fx-background-color: #ffcccc;" />
+
+    <!-- Botones inferiores -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cerrar" onAction="#onCerrarClick" />
+    </HBox>
+</VBox>

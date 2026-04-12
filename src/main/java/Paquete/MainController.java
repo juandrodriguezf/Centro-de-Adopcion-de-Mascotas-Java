@@ -143,8 +143,25 @@ public class MainController {
 
     @FXML
     protected void onGuarderiaClick() {
-        // TODO: Implementar funcionalidad de guardería
-        System.out.println("Funcionalidad de Guardería aún no implementada.");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("guarderia.fxml"));
+            Parent root = loader.load();
+
+            GuarderiaController controller = loader.getController();
+            controller.setCentroAdopcion(this.centroDeAdopcion);
+
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Gestión de Guardería");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+
+            // Actualizar tabla después de cambios en guardería
+            actualizarObservableList();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML

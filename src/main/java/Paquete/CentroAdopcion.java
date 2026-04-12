@@ -213,7 +213,8 @@ public class CentroAdopcion {
 	public void mostrarGuarderia() {
 		System.out.println("Las mascotas en la guarderia actualmente son: ");
 		for(Mascota i:guarderia) {
-			System.out.println("- "+i.getNombre()+", un "+i.getClass().getSimpleName()+" cuyo dueno es "+i.getDueno().getNombre());
+			String duenoNombre = (i.getDueno() != null) ? i.getDueno().getNombre() : "Sin dueño";
+			System.out.println("- "+i.getNombre()+", un "+i.getClass().getSimpleName()+" cuyo dueno es "+duenoNombre);
 		}
 	}
 	//metodo para buscar una mascota
