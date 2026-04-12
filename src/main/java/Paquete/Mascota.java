@@ -72,6 +72,15 @@ public abstract class Mascota implements Serializable{
 		this.dueno = dueno;
 	}
 	
+	// Métodos para JavaFX TableView
+	public String getTipo() {
+		return this.getClass().getSimpleName();
+	}
+
+	public int getEdad() {
+		return calcularEdad();
+	}
+	
 	
 	//construtores de clase
 	public Mascota (String _raza, Calendar _fechaNacimiento,float _peso, String _nombre) {

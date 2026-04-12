@@ -7,7 +7,12 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.stage.Modality;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import java.util.ArrayList;
 import java.io.FileInputStream;
 import java.io.ObjectInputStream;
@@ -18,6 +23,7 @@ import java.io.IOException;
 public class MainController {
 
     private CentroAdopcion centroDeAdopcion;
+    private ObservableList<Mascota> observableMascotas;
 
     @FXML
     private Button btnRescatar;
@@ -29,15 +35,33 @@ public class MainController {
     private Button btnGuardar;
 
     @FXML
+    private TableView<Mascota> tablaMascotas;
+    @FXML
+    private TableColumn<Mascota, String> colNombre;
+    @FXML
+    private TableColumn<Mascota, String> colTipo;
+    @FXML
+    private TableColumn<Mascota, String> colRaza;
+    @FXML
+    private TableColumn<Mascota, Float> colPeso;
+    @FXML
+    private TableColumn<Mascota, Integer> colEdad;
+
+    @FXML
     public void initialize() {
         // Inicializar el modelo
         centroDeAdopcion = new CentroAdopcion("Mi Centro de Adopción");
         
+        // Configurar Columnas de la Tabla
+        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colRaza.setCellValueFactory(new PropertyValueFactory<>("raza"));
+        colPeso.setCellValueFactory(new PropertyValueFactory<>("peso"));
+        colEdad.setCellValueFactory(new PropertyValueFactory<>("edad"));
+
         // Cargar Mascotas
-        try {
-            ObjectInputStream lecturaMascota = new ObjectInputStream(new FileInputStream("adopcion.bin"));
+        try (ObjectInputStream lecturaMascota = new ObjectInputStream(new FileInputStream("adopcion.bin"))) {
             ArrayList<Mascota> misMascotas = (ArrayList<Mascota>) lecturaMascota.readObject();
-            lecturaMascota.close();
             centroDeAdopcion.setInternos(misMascotas);
             System.out.println("Mascotas cargadas.");
         } catch (Exception e) {
@@ -45,14 +69,24 @@ public class MainController {
         }
 
         // Cargar Clientes
-        try {
-            ObjectInputStream lecturaClientes = new ObjectInputStream(new FileInputStream("clientes.bin"));
+        try (ObjectInputStream lecturaClientes = new ObjectInputStream(new FileInputStream("clientes.bin"))) {
             ArrayList<Persona> misClientes = (ArrayList<Persona>) lecturaClientes.readObject();
-            lecturaClientes.close();
             centroDeAdopcion.setClientes(misClientes);
             System.out.println("Clientes cargados.");
         } catch (Exception e) {
             System.out.println("No se encontraron clientes previos.");
+        }
+
+        // Inicializar lista observable y vincular a la tabla
+        actualizarObservableList();
+    }
+
+    private void actualizarObservableList() {
+        if (observableMascotas == null) {
+            observableMascotas = FXCollections.observableArrayList(centroDeAdopcion.getInternos());
+            tablaMascotas.setItems(observableMascotas);
+        } else {
+            observableMascotas.setAll(centroDeAdopcion.getInternos());
         }
     }
 
@@ -73,6 +107,7 @@ public class MainController {
             Mascota nuevaMascota = controller.getMascotaRescatada();
             if (nuevaMascota != null) {
                 centroDeAdopcion.rescatarMascota(nuevaMascota);
+                actualizarObservableList();
                 System.out.println("Mascota rescatada añadida: " + nuevaMascota.getNombre());
             }
             
@@ -95,6 +130,9 @@ public class MainController {
             stage.setTitle("Adoptar Mascota");
             stage.setScene(new Scene(root));
             stage.showAndWait();
+            
+            // Actualizar tabla después de posibles adopciones
+            actualizarObservableList();
             
         } catch (IOException e) {
             e.printStackTrace();
