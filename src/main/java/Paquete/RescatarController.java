@@ -58,12 +58,41 @@ public class RescatarController {
     }
 
     private boolean validarCampos() {
-        if (txtNombre.getText().isEmpty() || txtRaza.getText().isEmpty() || 
-            txtPeso.getText().isEmpty() || dpNacimiento.getValue() == null || 
+        if (txtNombre.getText().isEmpty() || txtRaza.getText().isEmpty() ||
+            txtPeso.getText().isEmpty() || dpNacimiento.getValue() == null ||
             cbTipo.getValue() == null) {
             mostrarAlerta("Campos incompletos", "Por favor llene todos los campos.");
             return false;
         }
+
+        // Validar peso positivo
+        try {
+            float peso = Float.parseFloat(txtPeso.getText());
+            if (peso <= 0) {
+                mostrarAlerta("Peso inválido", "El peso debe ser mayor a 0.");
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            mostrarAlerta("Peso inválido", "El peso debe ser un número válido.");
+            return false;
+        }
+
+        // Validar que la fecha no sea futura
+        LocalDate fechaNacimiento = dpNacimiento.getValue();
+        if (fechaNacimiento.isAfter(LocalDate.now())) {
+            mostrarAlerta("Fecha inválida", "La fecha de nacimiento no puede ser en el futuro.");
+            return false;
+        }
+
+        // Validar edad razonable (no más de 30 años)
+        LocalDate hoy = LocalDate.now();
+        long diasDiferencia = java.time.temporal.ChronoUnit.DAYS.between(fechaNacimiento, hoy);
+        int añosAprox = (int) (diasDiferencia / 365);
+        if (añosAprox > 30) {
+            mostrarAlerta("Edad inválida", "La edad de la mascota no puede ser mayor a 30 años.");
+            return false;
+        }
+
         return true;
     }
 

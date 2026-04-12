@@ -9,6 +9,7 @@ import javafx.stage.Modality;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.Label;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -54,6 +55,9 @@ public class MainController {
     private TableColumn<Mascota, Integer> colEdad;
 
     @FXML
+    private Label lblGanancias;
+
+    @FXML
     public void initialize() {
         // Inicializar el modelo
         centroDeAdopcion = new CentroAdopcion("Mi Centro de Adopción");
@@ -85,6 +89,11 @@ public class MainController {
 
         // Inicializar lista observable y vincular a la tabla
         actualizarObservableList();
+        actualizarGanancias();
+    }
+
+    private void actualizarGanancias() {
+        lblGanancias.setText("Ganancias: $" + centroDeAdopcion.getGanancias());
     }
 
     private void actualizarObservableList() {
@@ -94,6 +103,7 @@ public class MainController {
         } else {
             observableMascotas.setAll(centroDeAdopcion.getInternos());
         }
+        actualizarGanancias();
     }
 
     @FXML
