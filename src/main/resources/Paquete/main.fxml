@@ -15,6 +15,12 @@
 
         <Label fx:id="lblGanancias" text="Ganancias: $0" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: green;" />
 
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Filtrar por tipo:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+            <ComboBox fx:id="cbFiltroTipo" prefWidth="150" />
+            <Label fx:id="lblContador" text="Total: 0" style="-fx-font-style: italic; -fx-text-fill: gray;" />
+        </HBox>
+
         <Label text="Mascotas Internas Disponibles" style="-fx-font-size: 16; -fx-font-style: italic;" />
         
         <TableView fx:id="tablaMascotas" VBox.vgrow="ALWAYS">

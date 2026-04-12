@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.Label;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -56,6 +57,10 @@ public class MainController {
 
     @FXML
     private Label lblGanancias;
+    @FXML
+    private ComboBox<String> cbFiltroTipo;
+    @FXML
+    private Label lblContador;
 
     @FXML
     public void initialize() {
@@ -88,8 +93,18 @@ public class MainController {
         }
 
         // Inicializar lista observable y vincular a la tabla
+        configurarFiltro();
         actualizarObservableList();
         actualizarGanancias();
+    }
+
+    private void configurarFiltro() {
+        cbFiltroTipo.getItems().addAll("Todos", "Perro", "Gato");
+        cbFiltroTipo.getSelectionModel().selectFirst();
+
+        cbFiltroTipo.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            actualizarObservableList();
+        });
     }
 
     private void actualizarGanancias() {
@@ -97,12 +112,27 @@ public class MainController {
     }
 
     private void actualizarObservableList() {
+        ArrayList<Mascota> listaFiltrada = new ArrayList<>();
+        String filtro = cbFiltroTipo.getValue();
+
+        for (Mascota m : centroDeAdopcion.getInternos()) {
+            if (filtro == null || "Todos".equals(filtro)) {
+                listaFiltrada.add(m);
+            } else if ("Perro".equals(filtro) && m instanceof Perro) {
+                listaFiltrada.add(m);
+            } else if ("Gato".equals(filtro) && m instanceof Gato) {
+                listaFiltrada.add(m);
+            }
+        }
+
         if (observableMascotas == null) {
-            observableMascotas = FXCollections.observableArrayList(centroDeAdopcion.getInternos());
+            observableMascotas = FXCollections.observableArrayList(listaFiltrada);
             tablaMascotas.setItems(observableMascotas);
         } else {
-            observableMascotas.setAll(centroDeAdopcion.getInternos());
+            observableMascotas.setAll(listaFiltrada);
         }
+
+        lblContador.setText("Total: " + listaFiltrada.size());
         actualizarGanancias();
     }
 
