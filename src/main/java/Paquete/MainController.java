@@ -1,6 +1,11 @@
 package Paquete;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
 import javafx.scene.control.Button;
 import javafx.application.Platform;
 import java.util.ArrayList;
@@ -8,6 +13,7 @@ import java.io.FileInputStream;
 import java.io.ObjectInputStream;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
+import java.io.IOException;
 
 public class MainController {
 
@@ -41,7 +47,27 @@ public class MainController {
 
     @FXML
     protected void onRescatarClick() {
-        System.out.println("Acción: Rescatar Mascota (Próximamente)");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("rescatar.fxml"));
+            Parent root = loader.load();
+            
+            RescatarController controller = loader.getController();
+            
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Rescatar Nueva Mascota");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+            
+            Mascota nuevaMascota = controller.getMascotaRescatada();
+            if (nuevaMascota != null) {
+                centroDeAdopcion.rescatarMascota(nuevaMascota);
+                System.out.println("Mascota rescatada añadida: " + nuevaMascota.getNombre());
+            }
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
