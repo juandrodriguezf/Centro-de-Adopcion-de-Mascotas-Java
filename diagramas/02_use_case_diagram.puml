@@ -1,0 +1,77 @@
+@startuml
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam backgroundColor #F7F9FC
+skinparam defaultFontName Arial
+skinparam actorBackgroundColor #E8F1FF
+skinparam actorBorderColor #3B4A66
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #3B4A66
+skinparam usecaseFontColor #1F2D3D
+skinparam ArrowColor #2B3A55
+skinparam packageBackgroundColor #EAF0F8
+skinparam packageBorderColor #7A8CA6
+
+left to right direction
+
+title Use Case Diagram - Centro de Adopcion v2.0
+
+legend bottom
+  Actor: Administrador
+  Casos de uso internos: objetivos del sistema
+endlegend
+
+actor "Administrador" as admin
+
+rectangle "Sistema Centro de Adopcion" {
+
+    usecase "Rescatar Mascota" as UC1
+    usecase "Adoptar Mascota" as UC2
+    usecase "Registrar Cliente" as UC3
+    usecase "Dejar Mascota en Guarderia" as UC4
+    usecase "Recoger Mascota de Guarderia" as UC5
+    usecase "Interactuar con Mascota" as UC6
+    usecase "Cambiar Nombre de Mascota" as UC7
+    usecase "Ver Adopciones" as UC8
+    usecase "Filtrar Mascotas por Tipo" as UC9
+    usecase "Guardar y Salir" as UC10
+    usecase "Buscar Mascota" as UC11
+    usecase "Validar Datos" as UC12
+    usecase "Actualizar Ganancias" as UC13
+    usecase "Cargar Datos Persistidos" as UC14
+
+    admin --> UC1
+    admin --> UC2
+    admin --> UC3
+    admin --> UC4
+    admin --> UC5
+    admin --> UC6
+    admin --> UC7
+    admin --> UC8
+    admin --> UC9
+    admin --> UC10
+
+    UC1 ..> UC12 : <<include>>
+    UC2 ..> UC12 : <<include>>
+    UC3 ..> UC12 : <<include>>
+    UC4 ..> UC11 : <<include>>
+    UC5 ..> UC11 : <<include>>
+    UC7 ..> UC11 : <<include>>
+
+    UC2 ..> UC13 : <<include>>
+    UC5 ..> UC13 : <<include>>
+    UC6 ..> UC13 : <<include>>
+
+    UC2 ..> UC3 : <<extend>>
+        note right of UC3
+            se activa si el cliente no está registrado
+        end note
+
+    UC10 ..> UC14 : <<include>>
+        note right of UC14
+            carga datos persistidos
+            se salvan al salir
+        end note
+}
+
+@enduml
