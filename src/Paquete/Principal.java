@@ -42,10 +42,9 @@ public class Principal {
 			lecturaMascota.close();
 			centroDeAdopcion.setInternos(misMascotas);
 		}catch (FileNotFoundException e) {
-			e.printStackTrace();
 			
 			System.out.println("No existe un archivo de donde se puedan leer las mascotas internas hasta ahora...");
-			System.out.println("Una vez le de a la opcion de guaradar y salir, el archivo se creara y esta funcion estara disponible");
+			System.out.println("Una vez le de a la opcion de guardar y salir, el archivo se creara y esta funcion estara disponible");
 		}
 		catch(Exception e) {
 			e.printStackTrace();
