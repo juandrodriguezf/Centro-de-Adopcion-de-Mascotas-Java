@@ -30,6 +30,8 @@ public class MainController {
     @FXML
     private Button btnAdoptar;
     @FXML
+    private Button btnGuarderia;
+    @FXML
     private Button btnVer;
     @FXML
     private Button btnGuardar;
@@ -121,22 +123,28 @@ public class MainController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("adoptar.fxml"));
             Parent root = loader.load();
-            
+
             AdoptarController controller = loader.getController();
             controller.setCentroAdopcion(this.centroDeAdopcion);
-            
+
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle("Adoptar Mascota");
             stage.setScene(new Scene(root));
             stage.showAndWait();
-            
+
             // Actualizar tabla después de posibles adopciones
             actualizarObservableList();
-            
+
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    @FXML
+    protected void onGuarderiaClick() {
+        // TODO: Implementar funcionalidad de guardería
+        System.out.println("Funcionalidad de Guardería aún no implementada.");
     }
 
     @FXML

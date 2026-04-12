@@ -52,23 +52,25 @@ public class Perro extends Mascota{
 	//metodo para jugar con un perro
 	@Override
 	public void jugar(int opcion) {
-			
+
 			if(opcion==1) {
 				System.out.println(this.getNombre()+" recogio la pelota");
-				
+				this.limpio=false;
+
 			}else if(opcion==2) {
 				System.out.println(this.getNombre()+" salio a dar un paseo al parque");
-				
+				this.limpio=false;
+
 			}else if(opcion==3) {
 				System.out.println(this.getNombre()+" jugo con otros perros");
-				
+				this.limpio=false;
+
 			}else if(opcion==4) {
 				System.out.println(this.getNombre()+" se banio");
 				baniar();
 			}
-		this.limpio=false;
 		this.setUltimaInteraccion(new GregorianCalendar());
-		
+
 	}
 
 }
