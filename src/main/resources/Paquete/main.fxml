@@ -27,14 +27,15 @@
             </columnResizePolicy>
         </TableView>
 
-        <HBox spacing="15.0" alignment="CENTER">
+        <HBox spacing="10" alignment="CENTER">
             <children>
-                <Button fx:id="btnRescatar" text="Rescatar Mascota" onAction="#onRescatarClick" prefWidth="130.0" />
-                <Button fx:id="btnAdoptar" text="Adoptar Mascota" onAction="#onAdoptarClick" prefWidth="130.0" />
-                <Button fx:id="btnGuarderia" text="Guardería" onAction="#onGuarderiaClick" prefWidth="130.0" />
-                <Button fx:id="btnInteractuar" text="Interactuar" onAction="#onInteractuarClick" prefWidth="130.0" />
-                <Button fx:id="btnVer" text="Ver Adopciones" onAction="#onVerClick" prefWidth="130.0" />
-                <Button fx:id="btnGuardar" text="Guardar y Salir" onAction="#onGuardarClick" prefWidth="130.0" style="-fx-background-color: #ffcccc;" />
+                <Button fx:id="btnRescatar" text="Rescatar" onAction="#onRescatarClick" prefWidth="100.0" />
+                <Button fx:id="btnAdoptar" text="Adoptar" onAction="#onAdoptarClick" prefWidth="100.0" />
+                <Button fx:id="btnGuarderia" text="Guardería" onAction="#onGuarderiaClick" prefWidth="100.0" />
+                <Button fx:id="btnInteractuar" text="Interactuar" onAction="#onInteractuarClick" prefWidth="100.0" />
+                <Button fx:id="btnCambiarNombre" text="Cambiar Nombre" onAction="#onCambiarNombreClick" prefWidth="120.0" />
+                <Button fx:id="btnVer" text="Ver Adopciones" onAction="#onVerClick" prefWidth="110.0" />
+                <Button fx:id="btnGuardar" text="Guardar y Salir" onAction="#onGuardarClick" prefWidth="120.0" style="-fx-background-color: #ffcccc;" />
             </children>
         </HBox>
     </children>

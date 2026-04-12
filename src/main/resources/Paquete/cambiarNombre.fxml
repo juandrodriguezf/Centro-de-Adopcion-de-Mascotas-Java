@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" spacing="15.0" prefWidth="400.0" prefHeight="350.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Paquete.CambiarNombreController">
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <Label text="Cambiar Nombre de Mascota" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+    <!-- Busqueda del dueño -->
+    <Label text="Paso 1: Buscar Dueño" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Cédula:" />
+        <TextField fx:id="txtCedula" prefWidth="150" />
+        <Button text="Buscar" onAction="#onBuscarDuenoClick" />
+    </HBox>
+
+    <Label fx:id="lblDueno" text="Dueño: No encontrado" style="-fx-font-style: italic;" />
+
+    <!-- Seleccion de mascota -->
+    <Label text="Paso 2: Seleccionar Mascota" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+
+    <ComboBox fx:id="cbMascotas" prefWidth="250" disable="true" />
+
+    <!-- Nuevo nombre -->
+    <Label text="Paso 3: Nuevo Nombre" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Nombre:" />
+        <TextField fx:id="txtNuevoNombre" prefWidth="200" disable="true" />
+    </HBox>
+
+    <!-- Botones de accion -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelarClick" />
+        <Button fx:id="btnCambiar" text="Cambiar Nombre" onAction="#onCambiarClick" disable="true" style="-fx-background-color: #ccffcc;" />
+    </HBox>
+</VBox>

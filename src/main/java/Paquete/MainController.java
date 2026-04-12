@@ -34,6 +34,8 @@ public class MainController {
     @FXML
     private Button btnInteractuar;
     @FXML
+    private Button btnCambiarNombre;
+    @FXML
     private Button btnVer;
     @FXML
     private Button btnGuardar;
@@ -182,6 +184,29 @@ public class MainController {
             stage.showAndWait();
 
             // Actualizar tabla después de interacciones
+            actualizarObservableList();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    protected void onCambiarNombreClick() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("cambiarNombre.fxml"));
+            Parent root = loader.load();
+
+            CambiarNombreController controller = loader.getController();
+            controller.setCentroAdopcion(this.centroDeAdopcion);
+
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Cambiar Nombre de Mascota");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+
+            // Actualizar tabla después de cambio de nombre
             actualizarObservableList();
 
         } catch (IOException e) {
