@@ -103,5 +103,8 @@ public abstract class Mascota implements Serializable{
 	
 	public abstract void jugar(int opcion);
 
-	
+	@Override
+	public String toString() {
+		return nombre + " (" + this.getClass().getSimpleName() + ") - " + raza + " - Peso: " + peso + "kg - Edad: " + calcularEdad();
+	}
 }

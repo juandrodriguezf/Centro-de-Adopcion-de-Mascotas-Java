@@ -33,15 +33,26 @@ public class MainController {
         // Inicializar el modelo
         centroDeAdopcion = new CentroAdopcion("Mi Centro de Adopción");
         
-        // Intentar cargar datos existentes (lógica migrada de Principal.java)
+        // Cargar Mascotas
         try {
             ObjectInputStream lecturaMascota = new ObjectInputStream(new FileInputStream("adopcion.bin"));
             ArrayList<Mascota> misMascotas = (ArrayList<Mascota>) lecturaMascota.readObject();
             lecturaMascota.close();
             centroDeAdopcion.setInternos(misMascotas);
-            System.out.println("Datos cargados correctamente.");
+            System.out.println("Mascotas cargadas.");
         } catch (Exception e) {
-            System.out.println("No se encontraron datos previos o hubo un error al cargar.");
+            System.out.println("No se encontraron mascotas previas.");
+        }
+
+        // Cargar Clientes
+        try {
+            ObjectInputStream lecturaClientes = new ObjectInputStream(new FileInputStream("clientes.bin"));
+            ArrayList<Persona> misClientes = (ArrayList<Persona>) lecturaClientes.readObject();
+            lecturaClientes.close();
+            centroDeAdopcion.setClientes(misClientes);
+            System.out.println("Clientes cargados.");
+        } catch (Exception e) {
+            System.out.println("No se encontraron clientes previos.");
         }
     }
 
@@ -72,12 +83,27 @@ public class MainController {
 
     @FXML
     protected void onAdoptarClick() {
-        System.out.println("Acción: Adoptar Mascota (Próximamente)");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("adoptar.fxml"));
+            Parent root = loader.load();
+            
+            AdoptarController controller = loader.getController();
+            controller.setCentroAdopcion(this.centroDeAdopcion);
+            
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Adoptar Mascota");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
     protected void onVerClick() {
-        System.out.println("Acción: Mostrar Adopciones");
+        System.out.println("--- Adopciones Realizadas ---");
         centroDeAdopcion.mostrarAdopciones();
     }
 
@@ -85,9 +111,17 @@ public class MainController {
     protected void onGuardarClick() {
         System.out.println("Guardando datos y saliendo...");
         try {
-            ObjectOutputStream archivo = new ObjectOutputStream(new FileOutputStream("adopcion.bin"));
-            archivo.writeObject(centroDeAdopcion.getInternos());
-            archivo.close();
+            // Guardar Mascotas Internas
+            ObjectOutputStream archivoMascotas = new ObjectOutputStream(new FileOutputStream("adopcion.bin"));
+            archivoMascotas.writeObject(centroDeAdopcion.getInternos());
+            archivoMascotas.close();
+
+            // Guardar Clientes (Personas)
+            ObjectOutputStream archivoClientes = new ObjectOutputStream(new FileOutputStream("clientes.bin"));
+            archivoClientes.writeObject(centroDeAdopcion.getClientes());
+            archivoClientes.close();
+            
+            System.out.println("Datos guardados exitosamente.");
         } catch (Exception e) {
             e.printStackTrace();
         }

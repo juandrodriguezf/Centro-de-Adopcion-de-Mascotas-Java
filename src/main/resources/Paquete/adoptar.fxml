@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Paquete.AdoptarController">
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <Label text="Adoptar Mascota" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Cédula del Cliente:" />
+        <TextField fx:id="txtCedula" prefWidth="150" />
+        <Button text="Verificar" onAction="#onVerificarClick" />
+    </HBox>
+
+    <Label fx:id="lblCliente" text="Cliente: No seleccionado" style="-fx-font-style: italic;" />
+
+    <Label text="Mascotas Disponibles (> 1 año):" />
+    <ListView fx:id="lvMascotas" prefHeight="200" prefWidth="400" />
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelarClick" />
+        <Button fx:id="btnAdoptar" text="Confirmar Adopción" onAction="#onAdoptarClick" disable="true" />
+    </HBox>
+</VBox>

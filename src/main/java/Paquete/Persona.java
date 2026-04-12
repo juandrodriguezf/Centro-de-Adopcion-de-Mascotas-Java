@@ -1,8 +1,9 @@
 package Paquete;
 
 import java.util.ArrayList;
+import java.io.Serializable;
 
-public class Persona {
+public class Persona implements Serializable {
 	
 	//Se establecen los atributos necesarios
 	private String nombre;
