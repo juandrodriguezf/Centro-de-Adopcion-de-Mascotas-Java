@@ -8,10 +8,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Alert?>
 <?import javafx.geometry.Insets?>
-<?import javafx.collections.FXCollections?>
-<?import java.lang.String?>
 
 <VBox alignment="TOP_CENTER" spacing="15.0" prefWidth="500.0" prefHeight="450.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Paquete.GuarderiaController">
     <padding>
@@ -24,9 +21,8 @@
     <Label text="Dejar Mascota en Guardería" style="-fx-font-size: 14; -fx-font-weight: bold;" />
 
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="Cédula del Dueño:" />
-        <TextField fx:id="txtCedulaDejar" prefWidth="150" />
-        <Button text="Buscar Dueño" onAction="#onBuscarDuenoClick" />
+        <Label text="Dueño:" />
+        <ComboBox fx:id="cbDuenos" prefWidth="250" />
     </HBox>
 
     <Label fx:id="lblDuenoDejar" text="Dueño: No seleccionado" style="-fx-font-style: italic;" />

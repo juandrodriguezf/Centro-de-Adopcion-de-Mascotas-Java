@@ -10,7 +10,7 @@ import javafx.stage.Stage;
 
 public class CambiarNombreController {
 
-    @FXML private TextField txtCedula;
+    @FXML private ComboBox<String> cbDuenos;
     @FXML private Label lblDueno;
     @FXML private ComboBox<String> cbMascotas;
     @FXML private TextField txtNuevoNombre;
@@ -22,33 +22,40 @@ public class CambiarNombreController {
 
     public void setCentroAdopcion(CentroAdopcion centro) {
         this.centroDeAdopcion = centro;
+        cargarDuenos();
+
+        cbDuenos.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null && !newVal.startsWith("(")) {
+                String cedula = extraerCedula(newVal);
+                duenoActual = centroDeAdopcion.buscarCliente(cedula);
+                if (duenoActual != null) {
+                    lblDueno.setText("Dueño: " + duenoActual.getNombre());
+                    cargarMascotasDelDueno();
+                }
+            }
+        });
     }
 
-    @FXML
-    private void onBuscarDuenoClick() {
-        String cedula = txtCedula.getText().trim();
-        if (cedula.isEmpty() || cedula.length() != 10) {
-            mostrarAlerta("Error", "Ingrese una cédula válida de 10 caracteres.");
-            return;
+    private void cargarDuenos() {
+        cbDuenos.getItems().clear();
+        if (centroDeAdopcion.getClientes().isEmpty()) {
+            cbDuenos.getItems().add("(No hay dueños registrados)");
+            cbDuenos.setDisable(true);
+        } else {
+            for (Persona p : centroDeAdopcion.getClientes()) {
+                cbDuenos.getItems().add(p.getNombre() + " (" + p.getCedula() + ")");
+            }
+            cbDuenos.setDisable(false);
         }
+    }
 
-        duenoActual = centroDeAdopcion.buscarCliente(cedula);
+    private String extraerCedula(String texto) {
+        return texto.substring(texto.lastIndexOf("(") + 1, texto.lastIndexOf(")"));
+    }
 
-        if (duenoActual == null) {
-            mostrarAlerta("Error", "Cliente no encontrado. Registre al cliente primero desde la opción de Adoptar.");
-            lblDueno.setText("Dueño: No encontrado");
-            cbMascotas.setDisable(true);
-            cbMascotas.getItems().clear();
-            txtNuevoNombre.setDisable(true);
-            btnCambiar.setDisable(true);
-            return;
-        }
-
-        lblDueno.setText("Dueño: " + duenoActual.getNombre());
-
-        // Cargar mascotas del dueño
+    private void cargarMascotasDelDueno() {
         cbMascotas.getItems().clear();
-        if (duenoActual.getMascotas().isEmpty()) {
+        if (duenoActual == null || duenoActual.getMascotas().isEmpty()) {
             cbMascotas.getItems().add("(Sin mascotas registradas)");
             cbMascotas.setDisable(true);
             txtNuevoNombre.setDisable(true);
@@ -96,12 +103,12 @@ public class CambiarNombreController {
         mostrarInformacion("Nombre Cambiado",
                 "La mascota '" + nombreAnterior + "' ahora se llama '" + nuevoNombre + "'.");
 
-        ((Stage) txtCedula.getScene().getWindow()).close();
+        ((Stage) txtNuevoNombre.getScene().getWindow()).close();
     }
 
     @FXML
     private void onCancelarClick() {
-        ((Stage) txtCedula.getScene().getWindow()).close();
+        ((Stage) txtNuevoNombre.getScene().getWindow()).close();
     }
 
     private void mostrarAlerta(String titulo, String mensaje) {

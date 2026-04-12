@@ -10,7 +10,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.Label;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -57,10 +56,6 @@ public class MainController {
 
     @FXML
     private Label lblGanancias;
-    @FXML
-    private ComboBox<String> cbDuenos;
-    @FXML
-    private Label lblInfoDueno;
 
     @FXML
     public void initialize() {
@@ -95,37 +90,10 @@ public class MainController {
         // Inicializar lista observable y vincular a la tabla
         actualizarObservableList();
         actualizarGanancias();
-        actualizarListaDuenos();
-
-        cbDuenos.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null) {
-                String cedula = newVal.substring(newVal.lastIndexOf("(") + 1, newVal.lastIndexOf(")"));
-                Persona dueno = centroDeAdopcion.buscarCliente(cedula);
-                if (dueno != null) {
-                    int numMascotas = dueno.getMascotas().size();
-                    lblInfoDueno.setText(dueno.getNombre() + " - " + numMascotas + " mascota(s) - Residencia: " + dueno.getResidencia());
-                }
-            } else {
-                lblInfoDueno.setText("Seleccione un dueño");
-            }
-        });
     }
 
     private void actualizarGanancias() {
         lblGanancias.setText("Ganancias: $" + centroDeAdopcion.getGanancias());
-    }
-
-    private void actualizarListaDuenos() {
-        cbDuenos.getItems().clear();
-        for (Persona p : centroDeAdopcion.getClientes()) {
-            cbDuenos.getItems().add(p.getNombre() + " (" + p.getCedula() + ")");
-        }
-        if (cbDuenos.getItems().isEmpty()) {
-            cbDuenos.getItems().add("(No hay dueños registrados)");
-            cbDuenos.setDisable(true);
-        } else {
-            cbDuenos.setDisable(false);
-        }
     }
 
     private void actualizarObservableList() {
@@ -181,7 +149,6 @@ public class MainController {
 
             // Actualizar tabla después de posibles adopciones
             actualizarObservableList();
-            actualizarListaDuenos();
 
         } catch (IOException e) {
             e.printStackTrace();
