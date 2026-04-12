@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox alignment="TOP_CENTER" spacing="15.0" prefWidth="450.0" prefHeight="500.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Paquete.InteractuarController">
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <Label text="Interactuar con Mascota" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+    <!-- Selección de origen -->
+    <Label text="Buscar Mascota por:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+
+    <ComboBox fx:id="cbOrigen" prefWidth="300">
+        <items>
+            <fx:define fx:id="origenes">
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Mascotas Internas" />
+                    <String fx:value="Mascotas en Guardería" />
+                </FXCollections>
+            </fx:define>
+        </items>
+    </ComboBox>
+
+    <Label fx:id="lblMascotaInfo" text="Información: Seleccione una mascota" style="-fx-font-style: italic;" wrapText="true" />
+
+    <!-- Lista de mascotas -->
+    <ListView fx:id="lvMascotas" prefHeight="150" prefWidth="350" />
+
+    <!-- Botones de interacción -->
+    <Label text="Acciones de Interacción" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+
+    <VBox fx:id="panelBotones" spacing="8" alignment="CENTER">
+        <children>
+            <!-- Se llenan dinámicamente según el tipo de mascota -->
+            <Label text="Seleccione una mascota para ver las opciones" style="-fx-font-style: italic; -fx-text-fill: gray;" />
+        </children>
+    </VBox>
+
+    <!-- Resultado de interacción -->
+    <Label text="Resultado" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+    <TextArea fx:id="txtResultado" editable="false" prefHeight="80" prefWidth="350" wrapText="true" />
+
+    <!-- Botón cerrar -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cerrar" onAction="#onCerrarClick" />
+    </HBox>
+</VBox>

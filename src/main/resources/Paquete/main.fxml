@@ -29,11 +29,12 @@
 
         <HBox spacing="15.0" alignment="CENTER">
             <children>
-                <Button fx:id="btnRescatar" text="Rescatar Mascota" onAction="#onRescatarClick" prefWidth="150.0" />
-                <Button fx:id="btnAdoptar" text="Adoptar Mascota" onAction="#onAdoptarClick" prefWidth="150.0" />
-                <Button fx:id="btnGuarderia" text="Gestionar Guardería" onAction="#onGuarderiaClick" prefWidth="150.0" />
-                <Button fx:id="btnVer" text="Ver Adopciones" onAction="#onVerClick" prefWidth="150.0" />
-                <Button fx:id="btnGuardar" text="Guardar y Salir" onAction="#onGuardarClick" prefWidth="150.0" style="-fx-background-color: #ffcccc;" />
+                <Button fx:id="btnRescatar" text="Rescatar Mascota" onAction="#onRescatarClick" prefWidth="130.0" />
+                <Button fx:id="btnAdoptar" text="Adoptar Mascota" onAction="#onAdoptarClick" prefWidth="130.0" />
+                <Button fx:id="btnGuarderia" text="Guardería" onAction="#onGuarderiaClick" prefWidth="130.0" />
+                <Button fx:id="btnInteractuar" text="Interactuar" onAction="#onInteractuarClick" prefWidth="130.0" />
+                <Button fx:id="btnVer" text="Ver Adopciones" onAction="#onVerClick" prefWidth="130.0" />
+                <Button fx:id="btnGuardar" text="Guardar y Salir" onAction="#onGuardarClick" prefWidth="130.0" style="-fx-background-color: #ffcccc;" />
             </children>
         </HBox>
     </children>

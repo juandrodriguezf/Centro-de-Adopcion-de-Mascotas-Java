@@ -32,6 +32,8 @@ public class MainController {
     @FXML
     private Button btnGuarderia;
     @FXML
+    private Button btnInteractuar;
+    @FXML
     private Button btnVer;
     @FXML
     private Button btnGuardar;
@@ -157,6 +159,29 @@ public class MainController {
             stage.showAndWait();
 
             // Actualizar tabla después de cambios en guardería
+            actualizarObservableList();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    protected void onInteractuarClick() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("interactuar.fxml"));
+            Parent root = loader.load();
+
+            InteractuarController controller = loader.getController();
+            controller.setCentroAdopcion(this.centroDeAdopcion);
+
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Interactuar con Mascota");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+
+            // Actualizar tabla después de interacciones
             actualizarObservableList();
 
         } catch (IOException e) {
