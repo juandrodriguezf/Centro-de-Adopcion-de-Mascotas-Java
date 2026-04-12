@@ -12,6 +12,12 @@
     <children>
         <Label text="Gestión Centro de Adopción" style="-fx-font-size: 24; -fx-font-weight: bold;" />
 
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Dueños Registrados:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+            <ComboBox fx:id="cbDuenos" prefWidth="250" />
+            <Label fx:id="lblInfoDueno" text="Seleccione un dueño" style="-fx-font-style: italic; -fx-text-fill: gray;" />
+        </HBox>
+
         <Label fx:id="lblGanancias" text="Ganancias: $0" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: green;" />
 
         <Label text="Mascotas Internas Disponibles" style="-fx-font-size: 16; -fx-font-style: italic;" />
