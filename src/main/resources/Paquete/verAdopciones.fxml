@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" spacing="15.0" prefWidth="700.0" prefHeight="500.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Paquete.VerAdopcionesController">
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <Label text="Historial de Adopciones" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+    <!-- Tabla de adoptantes -->
+    <Label text="Clientes Adoptantes" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+    <TableView fx:id="tablaClientes" prefHeight="150">
+        <columns>
+            <TableColumn fx:id="colNombreDueno" text="Nombre" prefWidth="150.0" />
+            <TableColumn fx:id="colCedula" text="Cédula" prefWidth="120.0" />
+            <TableColumn fx:id="colResidencia" text="Residencia" prefWidth="180.0" />
+            <TableColumn fx:id="colEdadDueno" text="Edad" prefWidth="60.0" />
+            <TableColumn fx:id="colMascotasAdoptadas" text="Mascotas" prefWidth="100.0" />
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+    </TableView>
+
+    <!-- Tabla de mascotas adoptadas por el cliente seleccionado -->
+    <Label text="Mascotas del Cliente Seleccionado" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+    <TableView fx:id="tablaMascotasAdoptadas" prefHeight="180">
+        <columns>
+            <TableColumn fx:id="colNombreMascota" text="Nombre" prefWidth="120.0" />
+            <TableColumn fx:id="colTipoMascota" text="Tipo" prefWidth="80.0" />
+            <TableColumn fx:id="colRazaMascota" text="Raza" prefWidth="120.0" />
+            <TableColumn fx:id="colPesoMascota" text="Peso (kg)" prefWidth="80.0" />
+            <TableColumn fx:id="colEdadMascota" text="Edad" prefWidth="60.0" />
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+    </TableView>
+
+    <!-- Boton cerrar -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cerrar" onAction="#onCerrarClick" />
+    </HBox>
+</VBox>

@@ -256,8 +256,22 @@ public class MainController {
 
     @FXML
     protected void onVerClick() {
-        System.out.println("--- Adopciones Realizadas ---");
-        centroDeAdopcion.mostrarAdopciones();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("verAdopciones.fxml"));
+            Parent root = loader.load();
+
+            VerAdopcionesController controller = loader.getController();
+            controller.setCentroAdopcion(this.centroDeAdopcion);
+
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Historial de Adopciones");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
