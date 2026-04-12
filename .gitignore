@@ -33,3 +33,14 @@ bin/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Sesion
+SESSION_RESUME.md
