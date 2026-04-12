@@ -53,6 +53,9 @@ out/
 # Session (local context only)
 SESSION_RESUME.md
 
+# PlantUML sources for generated diagrams
+diagramas/*.puml
+
 # Sensitive / user data (if any gets added accidentally)
 *.key
 *.pem
